@@ -12,6 +12,6 @@ CedarLoom gives Claude Code a workflow for planned, reviewed agent work. Its plu
 
 - size the planning, checks and review of each task to its risk
 - set up and maintain your repositories for agents
-- run issue work across several projects from one coordinator session
+- have a project bot per repository work its labeled issues
 
 Install: [CedarLoom/cedarloom](https://github.com/CedarLoom/cedarloom). Docs: [cedarloom.github.io/cedarloom](https://cedarloom.github.io/cedarloom/).
