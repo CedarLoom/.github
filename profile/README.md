@@ -17,10 +17,10 @@ CedarLoom gives Claude Code a workflow for planned, reviewed agent work. Its plu
 ## Projects
 
 - **Plugins** ([CedarLoom/cedarloom](https://github.com/CedarLoom/cedarloom), [docs](https://cedarloom.github.io/cedarloom/)): install the workflow into Claude Code.
-- **App** ([CedarLoom/app](https://github.com/CedarLoom/app), [site](https://cedarloom.github.io/app/)): design, check and write the workflow definitions of your project, from a command line or a local web UI.
+- **App** ([CedarLoom/app](https://github.com/CedarLoom/app), [site](https://cedarloom.github.io/app/)): design, check and write your project's workflow definitions for the CedarLoom plugins, from a command line or a local web UI.
 - **Directory** ([CedarLoom/directory](https://github.com/CedarLoom/directory), [site](https://cedarloom.github.io/directory/)): find plugins, skills and other extensions for Claude Code, with their sources, published facts and an open score.
 
-Orca plugins, in development:
+Orca plugins, in development (no code published yet):
 
 - [CedarLoom/orca-plugin](https://github.com/CedarLoom/orca-plugin): see your CedarLoom bots, their questions and run state in Orca's sidebar, and set up a bot in one click.
 - [CedarLoom/orca-cswap](https://github.com/CedarLoom/orca-cswap): see the active claude-swap account and its usage in Orca's status bar.
