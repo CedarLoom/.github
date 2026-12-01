@@ -22,6 +22,6 @@ CedarLoom gives Claude Code a workflow for planned, reviewed agent work. Its plu
 
 Orca plugins:
 
-- **CedarLoom** ([CedarLoom/orca-cedarloom](https://github.com/CedarLoom/orca-cedarloom)): see your CedarLoom bots, their open owner questions and run state in Orca's sidebar, and set up a missing bot in one click.
+- **CedarLoom** ([CedarLoom/orca-cedarloom](https://github.com/CedarLoom/orca-cedarloom)): see the open questions your CedarLoom bots ask you and the run state of the repositories you watch, in Orca's sidebar.
 - **claude-swap** ([CedarLoom/orca-cswap](https://github.com/CedarLoom/orca-cswap)): see which Claude account is active and how much of its usage is spent.
-- **Ponytail** ([CedarLoom/orca-ponytail](https://github.com/CedarLoom/orca-ponytail)): see the shortcut debt ledger of your open workspaces and the active Ponytail level.
+- **Ponytail** ([CedarLoom/orca-ponytail](https://github.com/CedarLoom/orca-ponytail)): planned, no code yet. It will show the shortcut debt ledger of your open workspaces and the active Ponytail level.
