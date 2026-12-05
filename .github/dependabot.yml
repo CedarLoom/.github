@@ -1,0 +1,14 @@
+# Version updates for the `uses:` pins (SHA plus version comment) of the workflows here, the reusable ones included.
+# Not covered, bumped by hand: node-version, the Orca CLI and the image digests in the `run:` lines. Each version update
+# waits until the release is 3 days old (cooldown); security updates are not delayed.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    groups:
+      actions:
+        patterns: ['*']
