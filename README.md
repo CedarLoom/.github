@@ -9,7 +9,6 @@ The CedarLoom organization profile (`profile/README.md`), the default community 
 | `reusable-orca-plugin-checks.yml` | actionlint, REUSE, zizmor, forbidden characters, Markdown lint (with a `.markdownlint-cli2.jsonc`), typecheck, Oxlint and the `orca plugin` validate, check and test, plus dependency review | `checks` |
 | `reusable-pr-title.yml` | Conventional Commits title check | `conventional` |
 | `reusable-codeql.yml` | CodeQL, `security-and-quality` suite | `analyze` |
-| `reusable-pages.yml` | Jekyll site from `README.md` and `docs/`, deployed from main | `pages` |
 | `reusable-release-please.yml` | release-please with the release GitHub App token | `release-please` |
 
 A required check of a caller is named `<caller job> / <called job>`, for example `checks / checks`.
