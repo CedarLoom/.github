@@ -29,7 +29,7 @@ In Codex, OpenAI's coding agent, install it from a shell with `codex plugin mark
 
 - Each task gets a plan, tests and a review sized to how much could go wrong.
 - Your repositories get set up for agents (agent instruction files, a dev container) and kept up to date. You approve each change first.
-- Optional: a bot per project has agents build the GitHub issues you hand it, or those you label `cl:ready`, and has each pull request reviewed. It needs no app: workers run headless by default, and [Orca](https://github.com/stablyai/orca) is one optional runtime.
+- Optional: a bot per project has each pull request reviewed. Set its `level` to `"b"` and it also has agents build the GitHub issues you label `cl:ready`; at the default level it leaves issues alone. It needs no app: workers run headless by default, and [Orca](https://github.com/stablyai/orca) is one optional runtime.
 
 ## Projects
 
