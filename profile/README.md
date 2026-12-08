@@ -31,7 +31,7 @@ In Google Antigravity (`agy`), the plugin runs from a build folder you write fro
 
 - Each task gets a plan, tests and a review sized to how much could go wrong.
 - Your repositories get set up for agents (agent instruction files, a dev container) and kept up to date. You approve each change first.
-- Optional: the watcher follows up on failed checks and review comments on your pull requests. Install the `cedarloom` command with `npm install --global @cedarloom/cli` and run `cedarloom start`. Set its `level` to `"b"` and it also has agents build the GitHub issues you label `cl:ready`, each change checked by a fresh reviewer; at the default level it leaves issues alone. It needs no app: workers run headless by default, and [Orca](https://github.com/stablyai/orca) is one optional runtime.
+- Optional: the watcher follows up on failed checks and review comments on your pull requests. It needs the plugin at user scope: `claude plugin install cedarloom@cedarloom --scope user`. Install the `cedarloom` command with `npm install --global @cedarloom/cli`, name each repository to watch with `cedarloom watch add <owner/repo> <path>` ([which repositories](https://github.com/CedarLoom/cedarloom/blob/main/docs/watcher.md#which-repositories)) and run `cedarloom start`. Set its `level` to `"b"` and it also has agents build the GitHub issues you label `cl:ready`, each change checked by a fresh reviewer; at the default level it leaves issues alone. It needs no app: workers run headless by default, and [Orca](https://github.com/stablyai/orca) is one optional runtime.
 
 ## Projects
 
