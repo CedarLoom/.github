@@ -6,7 +6,7 @@ The CedarLoom organization profile (`profile/README.md`), the default community 
 
 | Workflow | What it runs | Caller job |
 | --- | --- | --- |
-| `reusable-orca-plugin-checks.yml` | actionlint, REUSE, zizmor, forbidden characters, Markdown lint (with a `.markdownlint-cli2.jsonc`), typecheck, Oxlint and the `orca plugin` validate, check and test, plus dependency review | `checks` |
+| `reusable-orca-plugin-checks.yml` | actionlint, REUSE, zizmor, forbidden characters, Markdown lint (with a `.markdownlint-cli2.jsonc`), typecheck, Oxlint and the `orca plugin` validate, check and test, plus dependency review; installs with pnpm when the caller has a `pnpm-lock.yaml`, else with npm | `checks` |
 | `reusable-pr-title.yml` | Conventional Commits title check | `conventional` |
 | `reusable-codeql.yml` | CodeQL, `security-and-quality` suite | `analyze` |
 | `reusable-release-please.yml` | release-please with the release GitHub App token | `release-please` |

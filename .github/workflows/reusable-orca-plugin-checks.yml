@@ -35,19 +35,37 @@ jobs:
         run: |
           # git grep: 0 match, 1 no match, anything else an error (for example a pattern PCRE rejects).
           rc=0
-          git grep -nIP '\x{2014}|[\x{1F000}-\x{1FAFF}\x{2300}-\x{23FF}\x{2600}-\x{27BF}\x{2B00}-\x{2BFF}]|\x{FE0F}' -- . ':!*package-lock.json' ':!CHANGELOG.md' || rc=$?
+          git grep -nIP '\x{2014}|[\x{1F000}-\x{1FAFF}\x{2300}-\x{23FF}\x{2600}-\x{27BF}\x{2B00}-\x{2BFF}]|\x{FE0F}' -- . ':!*package-lock.json' ':!pnpm-lock.yaml' ':!CHANGELOG.md' || rc=$?
           if [ "$rc" -eq 0 ]; then echo "::error::em dash or emoji found"; exit 1; fi
           if [ "$rc" -ne 1 ]; then echo "::error::git grep failed ($rc)"; exit 1; fi
-      # The plugins pin @types/node to this major (their dependabot.yml ignores its major updates).
+      # The plugins pin @types/node to major 26, the major of this Node.js (their dependabot.yml ignores its major updates).
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22.23.4
+          node-version: 26.15.0
+      # pnpm with a pnpm-lock.yaml, else npm. The npm path stays until every plugin uses pnpm.
+      - name: Package manager
+        id: pm
+        run: |
+          if [ -f pnpm-lock.yaml ]; then pm=pnpm; else pm=npm; fi
+          echo "pm=$pm" >> "$GITHUB_OUTPUT"
+      # Without a version input, the action installs the pnpm version of `packageManager` in package.json.
+      - if: steps.pm.outputs.pm == 'pnpm'
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - name: Install
-        run: npm ci --ignore-scripts --no-audit --no-fund
+        env:
+          PM: ${{ steps.pm.outputs.pm }}
+        run: |
+          if [ "$PM" = pnpm ]; then
+            pnpm install --frozen-lockfile --ignore-scripts
+          else
+            npm ci --ignore-scripts --no-audit --no-fund
+          fi
       # Only in a repository with a markdownlint-cli2 config; it lists the files and rules.
       - name: Markdown lint
+        env:
+          PM: ${{ steps.pm.outputs.pm }}
         run: |
-          if [ -f .markdownlint-cli2.jsonc ]; then npx markdownlint-cli2; fi
+          if [ -f .markdownlint-cli2.jsonc ]; then "$PM" exec markdownlint-cli2; fi
       # The Orca CLI from the Linux package of the release, checked against its published SHA-256 and bumped by hand. Only
       # the CLI, its modules and the plugin runtime and typings are unpacked; the CLI runs on the Node.js above. The engines
       # range in each plugin's orca-plugin.json stays at or below this version.
@@ -68,10 +86,15 @@ jobs:
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       # The typings are generated into .orca/types (ignored by Git) for the Orca version above.
       - name: Typecheck
-        run: orca plugin types . && npm run typecheck
+        env:
+          PM: ${{ steps.pm.outputs.pm }}
+        run: orca plugin types . && "$PM" run typecheck
       # Oxlint with type-aware rules: reads the typings above.
       - name: Lint
-        run: npm run lint
+        env:
+          PM: ${{ steps.pm.outputs.pm }}
+        run: |
+          "$PM" run lint
       - name: orca plugin validate
         run: orca plugin validate .
       - name: orca plugin check
