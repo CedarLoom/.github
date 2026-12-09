@@ -12,6 +12,7 @@ CedarLoom makes open-source tools for developers who hand work to coding agents 
 ## Projects
 
 - [CedarLoom](https://cedarloom.github.io/cedarloom/) has your coding agent plan, test and review its own work, with more checks for riskier changes ([source](https://github.com/CedarLoom/cedarloom)).
+- [App](https://cedarloom.github.io/app/) shows your project's CedarLoom checks, runs and workflows in your browser, for people who want a workflow of their own ([source](https://github.com/CedarLoom/app)).
 - [Directory](https://cedarloom.github.io/directory/) lists skills, plugins and MCP servers for Claude Code, each linked to its source ([source](https://github.com/CedarLoom/directory)).
 - [Second Brain](https://github.com/CedarLoom/second-brain) is a local Markdown vault for your work that your coding agent keeps: notes, tasks, people and follow-ups.
 - [Track Record](https://github.com/CedarLoom/track-record) turns short notes about your work into a record of wins for your next review.
