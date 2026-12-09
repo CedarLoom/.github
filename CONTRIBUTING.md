@@ -1,6 +1,6 @@
 # Contributing
 
-How to report a problem and propose a change in a CedarLoom repository that has no `CONTRIBUTING.md` of its own. The repository's README names its setup and checks.
+How to report a problem and propose a change in a CedarLoom repository that has no `CONTRIBUTING.md` of its own. The repository's README names its setup and checks, and the [engineering handbook](https://github.com/LandinHaus/handbook) describes the practices these repositories share.
 
 ## Report a problem or ask for something
 
