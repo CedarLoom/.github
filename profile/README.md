@@ -15,7 +15,6 @@ CedarLoom makes open-source tools for developers who hand work to coding agents 
 - [App](https://cedarloom.github.io/app/) shows your project's CedarLoom checks, runs and workflows in your browser, for people who want a workflow of their own ([source](https://github.com/CedarLoom/app)).
 - [Directory](https://cedarloom.github.io/directory/) lists skills, plugins and MCP servers for Claude Code, each linked to its source ([source](https://github.com/CedarLoom/directory)).
 - [Second Brain](https://github.com/CedarLoom/second-brain) is a local Markdown vault for your work that your coding agent keeps: notes, tasks, people and follow-ups.
-- [Track Record](https://github.com/CedarLoom/track-record) turns short notes about your work into a record of wins for your next review.
 - [Orca plugins](https://cedarloom.github.io/orca/) show CedarLoom and other agent tools in [Orca](https://github.com/stablyai/orca), an app for running coding agents.
 
 Each project's README or site covers how to install and use it.
@@ -26,4 +25,4 @@ Read the [contributing guide](https://github.com/CedarLoom/.github/blob/main/CON
 
 ## Maintainer
 
-[eikelandin](https://github.com/eikelandin) of [PiMetry](https://pimetry.de/) maintains CedarLoom, and also [RangeFoundry](https://github.com/RangeFoundry), [LandinHaus](https://github.com/LandinHaus) and [Filamend](https://github.com/filamend).
+[Eike Landin](https://github.com/eikelandin) maintains CedarLoom, and also [RangeFoundry](https://github.com/RangeFoundry), [LandinHaus](https://github.com/LandinHaus) and [Filamend](https://github.com/filamend).
