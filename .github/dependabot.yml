@@ -1,5 +1,5 @@
 # Version updates for the `uses:` pins (SHA plus version comment) of the workflows here, the reusable ones included.
-# Not covered, bumped by hand: node-version, the Orca CLI and the image digests in the `run:` lines. Each version update
+# Not covered, bumped by hand: node-version, the Orca CLI, the actionlint, ShellCheck and pyflakes release pins and SHA-256 checksums, zizmor, and the REUSE image digest in the `run:` line. Each version update
 # waits until the release is 3 days old (cooldown); security updates are not delayed.
 # Each group takes minor and patch updates only: a major opens its own pull request per dependency, so it gets its own
 # review and a failing major does not hold back the patches, unless five version-update pull requests of the entry are
