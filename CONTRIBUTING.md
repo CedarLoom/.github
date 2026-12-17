@@ -13,7 +13,7 @@ How to report a problem and propose a change in a CedarLoom repository that has 
 2. Branch from the default branch and open the pull request against it. Fill in every section of the pull request template.
 3. Write the pull request title in [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) form, for example `fix(api): reject an empty name`. Pull requests are squash-merged, so the title becomes the commit message.
 4. Sign your commits with an SSH or GPG key ([signing commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits)).
-5. The repository's tests and checks pass before review. A change in behavior comes with a test that fails without it.
+5. The repository's tests and checks pass before review. Add a test where the repository's own rules, in its README or AGENTS.md, call for one, and make it fail without the change.
 
 ## License
 
