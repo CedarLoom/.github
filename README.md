@@ -1,5 +1,7 @@
 # CedarLoom .github
 
+[![Sponsor](https://img.shields.io/badge/Sponsor-eikelandin-db61a2?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/eikelandin)
+
 The CedarLoom organization profile (`profile/README.md`), the default community files for every CedarLoom repository, and the reusable workflows the plugin repositories call.
 
 ## Default community files
