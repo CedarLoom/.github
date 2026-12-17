@@ -4,7 +4,7 @@ The CedarLoom organization profile (`profile/README.md`), the default community 
 
 ## Default community files
 
-GitHub applies these files to every CedarLoom repository that does not define its own copy:
+GitHub applies these files to every CedarLoom repository that does not define its own copy; any local file in `.github/ISSUE_TEMPLATE/` replaces the entire default `ISSUE_TEMPLATE` folder:
 
 - `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md` and `SUPPORT.md`.
 - `.github/pull_request_template.md`, `.github/ISSUE_TEMPLATE/` (`bug.yml`, `feature.yml`, `question.yml`, `work.md`, `config.yml`) and `.github/FUNDING.yml`.
