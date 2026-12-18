@@ -1,8 +1,7 @@
 name: CI
 
 # One required check: `check`. Audits this repository's workflows, the reusable ones included (a caller's zizmor and
-# actionlint see only its own files), through the shared gates of LandinHaus/workflows. CodeQL runs through default
-# setup until the CodeQL pull request of this repository merges.
+# actionlint see only its own files), through the shared gates of LandinHaus/workflows. CodeQL runs in codeql.yml.
 on:
   push:
     branches: [main]
