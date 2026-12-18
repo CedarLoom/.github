@@ -13,7 +13,7 @@ CedarLoom makes open-source tools for developers who hand work to coding agents.
 
 - [CedarLoom](https://cedarloom.github.io/cedarloom/) has your coding agent plan, test and review its own work, with more checks for riskier changes ([source](https://github.com/CedarLoom/cedarloom)).
 - [Skills](https://github.com/CedarLoom/skills) provides portable agent skills: `research`, `scout`, `kaizen`, `refine`, `spec`, `shape`, `backlog`, `audit` and `maintain`.
-- [App](https://cedarloom.github.io/app/) shows your project's CedarLoom checks, runs and workflows in your browser, for people who want a workflow of their own ([source](https://github.com/CedarLoom/app)).
+- [App](https://cedarloom.github.io/cedarloom/app) shows your project's CedarLoom checks, runs and workflows in your browser, for people who want a workflow of their own ([source](https://github.com/CedarLoom/cedarloom/tree/main/app)).
 - [Directory](https://cedarloom.github.io/directory/) lists skills and plugins for coding agents, each with a score from 0 to 100 and a link to its source ([source](https://github.com/CedarLoom/directory)).
 - [Integrations](https://cedarloom.github.io/integrations/) brings CedarLoom and companion tools into [Orca](https://github.com/stablyai/orca), an app for running coding agents.
 - [Second Brain](https://github.com/CedarLoom/second-brain) is a local Markdown vault for your work that your coding agent keeps: notes, tasks, people and follow-ups.
