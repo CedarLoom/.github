@@ -21,6 +21,8 @@ GitHub applies these files to every CedarLoom repository that does not define it
 
 A required check of a caller is named `<caller job> / <called job>`, for example `checks / checks`. `.github/workflows/checks.yml` audits this repository's own workflows with `actionlint`, `shellcheck` and `zizmor`.
 
+This repository's `checks.yml` and the callers of the workflows above run their own pull request checks, a deviation from the CI checklist in LandinHaus/workflows [`docs/ci-conventions.md`](https://github.com/LandinHaus/workflows/blob/main/docs/ci-conventions.md), which asks for its shared `gates.yml`. [#49](https://github.com/CedarLoom/.github/issues/49) moves them to `gates.yml` after the docs pass.
+
 Callers pin a workflow to the commit SHA of a version tag, with the version as a comment: `uses: CedarLoom/.github/.github/workflows/reusable-pr-title.yml@<sha> # v3.0.0`. Dependabot in each caller bumps the pin to the newest tag. After a change here merges, tag the merge commit with the next version (`git tag -a v3.1.0 -m v3.1.0 && git push origin v3.1.0`): a change that needs an edit in the callers, such as a new required input or a renamed job, takes the next major version.
 
 Scorecard stays in each repository: publishing its results limits the workflow that runs it. Releases run the shared `release-please.yml` and `finish-release` of [LandinHaus/workflows](https://github.com/LandinHaus/workflows), by the [release process](https://github.com/LandinHaus/handbook/blob/main/docs/decisions/0020-release-process.md).
