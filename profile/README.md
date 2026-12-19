@@ -26,7 +26,3 @@ Each project's README or site covers how to install and use it.
 ## Contribute
 
 Read the [contributing guide](https://github.com/CedarLoom/.github/blob/main/CONTRIBUTING.md) before you open a pull request, and the [support page](https://github.com/CedarLoom/.github/blob/main/SUPPORT.md) when you need help. Report a vulnerability as the [security policy](https://github.com/CedarLoom/.github/blob/main/SECURITY.md) describes. Every project follows the [code of conduct](https://github.com/CedarLoom/.github/blob/main/CODE_OF_CONDUCT.md).
-
-## Maintainer
-
-[Eike Landin](https://github.com/eikelandin) maintains CedarLoom, and also [RangeFoundry](https://github.com/RangeFoundry), [LandinHaus](https://github.com/LandinHaus) and [Filamend](https://github.com/filamend).
