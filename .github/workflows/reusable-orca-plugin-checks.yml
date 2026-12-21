@@ -2,7 +2,7 @@ name: Orca plugin checks
 
 # The Orca plugin steps: REUSE, Markdown lint, typecheck, lint and the `orca plugin` validate, check and test. Called
 # from a plugin repository's ci.yml as the job `plugin`, which `check` lists in `needs`. The gates (workflow lint, zizmor,
-# typos, dependency review, title, em dash and emoji) and CodeQL come from LandinHaus/workflows. The caller holds the
+# dependency review, title, em dash and emoji) and CodeQL come from LandinHaus/workflows. The caller holds the
 # triggers and the concurrency.
 on:
   workflow_call:

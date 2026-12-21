@@ -17,7 +17,7 @@ GitHub applies these files to every CedarLoom repository that does not define it
 | --- | --- | --- |
 | `reusable-orca-plugin-checks.yml` | REUSE, Markdown lint (with a `.markdownlint-cli2.jsonc`), typecheck, Oxlint and the `orca plugin` validate, check and test; installs with pnpm when the caller has a `pnpm-lock.yaml`, else with npm | `plugin` |
 
-The gates (workflow lint, zizmor, typos, dependency review, Conventional Commits title, em dash and emoji) and CodeQL are not here: callers use `gates.yml` and `codeql.yml` of [LandinHaus/workflows](https://github.com/LandinHaus/workflows) from their `ci.yml`.
+The gates (workflow lint, zizmor, dependency review, Conventional Commits title, em dash and emoji) and CodeQL are not here: callers use `gates.yml` and `codeql.yml` of [LandinHaus/workflows](https://github.com/LandinHaus/workflows) from their `ci.yml`.
 
 A caller's required check is its job `check`, which lists `plugin` in `needs`. `.github/workflows/ci.yml` audits this repository's own workflows through the shared gates.
 
