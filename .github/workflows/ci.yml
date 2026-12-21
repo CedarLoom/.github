@@ -3,13 +3,11 @@ name: CI
 # One required check: `check`. Audits this repository's workflows, the reusable ones included (a caller's zizmor and
 # actionlint see only its own files), through the shared gates of LandinHaus/workflows. CodeQL runs in codeql.yml.
 on:
-  push:
-    branches: [main]
   pull_request:
     types: [opened, reopened, synchronize]
   merge_group:
   schedule:
-    - cron: '37 5 * * 1' # Monday 05:37, zizmor on unchanged code
+    - cron: '7 2 * * 1' # Monday 02:07, zizmor on unchanged code
       timezone: Europe/Berlin
 
 permissions: {}

@@ -8,7 +8,7 @@ on:
   pull_request:
   merge_group:
   schedule:
-    - cron: '37 5 * * 1' # Monday 05:37, CodeQL on unchanged code
+    - cron: '17 2 * * 1' # Monday 02:17, CodeQL on unchanged code
       timezone: Europe/Berlin
 permissions: {}
 concurrency:
