@@ -1,13 +1,16 @@
 name: CI
 
 # One required check: `check`. Audits this repository's workflows, the reusable ones included (a caller's zizmor and
-# actionlint see only its own files), through the shared gates of LandinHaus/workflows. CodeQL runs in codeql.yml.
+# actionlint see only its own files), through the shared gates of LandinHaus/workflows.
 on:
+  # CodeQL only: the merge queue has tested the merged tree.
+  push:
+    branches: [main]
   pull_request:
     types: [opened, reopened, synchronize]
   merge_group:
   schedule:
-    - cron: '7 2 * * 1' # Monday 02:07, zizmor on unchanged code
+    - cron: '7 2 * * 1' # Monday 02:07, CodeQL and zizmor on unchanged code
       timezone: Europe/Berlin
 
 permissions: {}
@@ -18,12 +21,20 @@ concurrency:
 
 jobs:
   gates:
+    if: ${{ github.event_name != 'push' }}
     permissions: { contents: read, pull-requests: read }
     uses: LandinHaus/workflows/.github/workflows/gates.yml@54adaf0502e1f8dc2228813b2672b05fba7ab2d7 # v0.17.0
     with:
       em-dash-emoji: true
+  codeql:
+    # The ruleset's code scanning rule does not gate a merge group, and the push to main scans the merged tree.
+    if: ${{ github.event_name != 'merge_group' }}
+    permissions: { security-events: write, contents: read, actions: read }
+    uses: LandinHaus/workflows/.github/workflows/codeql.yml@54adaf0502e1f8dc2228813b2672b05fba7ab2d7 # v0.17.0
+    with:
+      languages: '["actions"]'
   check:
-    if: always()
+    if: ${{ always() && github.event_name != 'push' }}
     needs: [gates]
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -32,7 +43,7 @@ jobs:
         with:
           jobs: ${{ toJSON(needs) }}
   failure-issue:
-    needs: [check]
+    needs: [check, codeql]
     if: ${{ !cancelled() && github.event_name == 'schedule' }}
     permissions: { issues: write }
     uses: LandinHaus/workflows/.github/workflows/failure-issue.yml@54adaf0502e1f8dc2228813b2672b05fba7ab2d7 # v0.17.0
