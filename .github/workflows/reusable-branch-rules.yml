@@ -1,0 +1,53 @@
+name: Branch rules
+
+# Names what the commits and files of a pull request break of its base's rules, before the merge does: signatures, linear history,
+# commit messages and file limits. It runs the script the CedarLoom watcher and its workers run (packages/watcher/src/branch-check.mts of
+# CedarLoom/cedarloom), so the host's rules and the `branchRules` of the default branch's cedarloom.json both count, except the host's own
+# file limits and branch name rules: the host judges those at the push, and this job does not check them. Reviews, checks and the
+# merge method are printed and fail nothing: the host holds the merge for them. The caller holds the triggers and the concurrency.
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  rules:
+    # A merge group has no pull request of its own, and its commits were checked on theirs.
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+      statuses: read
+      actions: read # the run behind each required check, in a private repository
+    steps:
+      # The script comes from this pin, never from the pull request; bumped by hand.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: CedarLoom/cedarloom
+          ref: b5d7a65a1a3f61b6bbf51ea4e418e06adee0d440
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Install
+        run: pnpm install --prod --frozen-lockfile --ignore-scripts
+      - name: Check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          code=0
+          node packages/watcher/src/branch-check.mts "$PR" -R "$REPO" --json > "$RUNNER_TEMP/out.txt" || code=$?
+          # The script logs to stdout too: the JSON starts at the line that is "{" alone. A prefixed log line starts no workflow command.
+          sed '/^{$/,$d; s/^/log: /' "$RUNNER_TEMP/out.txt"
+          sed -n '/^{$/,$p' "$RUNNER_TEMP/out.txt" > "$RUNNER_TEMP/rules.json"
+          # 1: a rule is broken; 3: one could not be checked. Anything else is a failed read.
+          case "$code" in 0|1|3) ;; *) exit "$code" ;; esac
+          # On one line each, so a file's name starts no workflow command.
+          jq -r '(.violations[] | "\(.rule) (\(.by)): \(.at): \(.text)"), (.unchecked[] | "not checked: \(.)") | gsub("[\r\n]"; " ")' "$RUNNER_TEMP/rules.json"
+          jq -e '[.violations[] | select(.rule | IN("signedCommits", "linearHistory", "commitPattern", "pathLimits"))] == []' "$RUNNER_TEMP/rules.json" > /dev/null
