@@ -36,7 +36,7 @@ jobs:
   # Not in check: the host enforces these rules itself.
   branch-rules:
     if: ${{ github.event_name == 'pull_request' }}
-    permissions: { contents: read, pull-requests: read, checks: read, statuses: read }
+    permissions: { contents: read, pull-requests: read, checks: read, statuses: read, actions: read }
     # actionlint 1.7.12 rejects the $/ form zizmor asks for.
     uses: ./.github/workflows/reusable-branch-rules.yml # zizmor: ignore[self-repository]
   check:
