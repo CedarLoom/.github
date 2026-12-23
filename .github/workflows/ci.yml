@@ -37,7 +37,8 @@ jobs:
   branch-rules:
     if: ${{ github.event_name == 'pull_request' }}
     permissions: { contents: read, pull-requests: read, checks: read, statuses: read }
-    uses: $/.github/workflows/reusable-branch-rules.yml
+    # actionlint 1.7.12 rejects the $/ form zizmor asks for.
+    uses: ./.github/workflows/reusable-branch-rules.yml # zizmor: ignore[self-repository]
   check:
     if: ${{ always() && github.event_name != 'push' }}
     needs: [gates]
