@@ -3,7 +3,7 @@ name: Branch rules
 # Names what the commits and files of a pull request break of its base's rules, before the merge does: signatures, linear history,
 # commit messages and file limits. It runs the script the CedarLoom watcher and its workers run (packages/watcher/src/branch-check.mts of
 # CedarLoom/cedarloom), so the host's rules and the `branchRules` of the default branch's cedarloom.json both count, except the host's own
-# file limits and branch name rules: the host judges those at the push, and this job neither checks nor names them. Reviews, checks and the
+# file limits and branch name rules: the host judges those at the push, and this job does not check them. Reviews, checks and the
 # merge method are printed and fail nothing: the host holds the merge for them. The caller holds the triggers and the concurrency.
 on:
   workflow_call:
