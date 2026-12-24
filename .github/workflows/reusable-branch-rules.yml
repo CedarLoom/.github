@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: CedarLoom/cedarloom
-          ref: b5d7a65a1a3f61b6bbf51ea4e418e06adee0d440
+          ref: 8e9911e893acb2594bd4b8535f0e1611fe9e785c
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -42,10 +42,7 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
         run: |
           code=0
-          node packages/watcher/src/branch-check.mts "$PR" -R "$REPO" --json > "$RUNNER_TEMP/out.txt" || code=$?
-          # The script logs to stdout too: the JSON starts at the line that is "{" alone. A prefixed log line starts no workflow command.
-          sed '/^{$/,$d; s/^/log: /' "$RUNNER_TEMP/out.txt"
-          sed -n '/^{$/,$p' "$RUNNER_TEMP/out.txt" > "$RUNNER_TEMP/rules.json"
+          node packages/watcher/src/branch-check.mts "$PR" -R "$REPO" --json > "$RUNNER_TEMP/rules.json" || code=$?
           # 1: a rule is broken; 3: one could not be checked. Anything else is a failed read.
           case "$code" in 0|1|3) ;; *) exit "$code" ;; esac
           # On one line each, so a file's name starts no workflow command.
