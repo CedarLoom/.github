@@ -17,7 +17,7 @@ Closes #
 
 ## Done when
 
-<!-- One row per Done when item of the linked issue, in its order: the item, met or not met, and the evidence. A row reads like:
+<!-- One row per Done when item of the linked issue, in its order: the item, met, not met or not checked, and the evidence or the reason. A row reads like:
 - Exports keep the column order: met, `npm test -- export` passes.
 Write None when the issue has no Done when items. -->
 
