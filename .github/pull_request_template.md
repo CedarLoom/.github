@@ -2,11 +2,11 @@
 
 ## Summary
 
-<!-- One or two plain sentences: what changed and why, for someone who does not know the code.
+<!-- A changed view shows its before and after images in the table, or "No user-visible change: <why>".
+One or two plain sentences: what changed and why, for someone who does not know the code.
 Then a table, one row per behaviour that changes, in what a user saw or did and now sees or does:
 | Before | After |
 | --- | --- |
-A changed view goes in the same table, its before image in the first cell and its after image in the second.
 A refactor, CI or docs-only change writes the line "No user-visible change" in place of the table. -->
 
 ## Linked issue
